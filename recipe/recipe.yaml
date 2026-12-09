@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
+schema_version: 1
+
+context:
+  name: django-yugabytedb
+  version: "4.2.0.1"
+
+package:
+  name: ${{ name|lower }}
+  version: ${{ version }}
+
+source:
+  url: https://files.pythonhosted.org/packages/source/d/django-yugabytedb/django_yugabytedb-${{ version }}.tar.gz
+  sha256: 2c03362c54b190ec935ee6d057ed39ba7db90c02b6e773698ba1d5248f8a4c94
+
+build:
+  number: 2
+  noarch: python
+  script: ${{ PYTHON }} -m pip install . -vv --no-deps --no-build-isolation
+
+requirements:
+  host:
+    - python ${{ python_min }}.*
+    - pip
+    - setuptools
+  run:
+    - python >=${{ python_min }}
+    - django >=4.2
+
+tests:
+  - python:
+      imports:
+        - django_yugabytedb
+      pip_check: true
+      python_version:
+        - ${{ python_min }}.*
+        - "*"
+about:
+  summary: Django backend for YugabyteDB
+  license: Apache-2.0
+  license_file: LICENSE
+  homepage: https://www.yugabyte.com/
+
+extra:
+  recipe-maintainers:
+    - rxm7706
